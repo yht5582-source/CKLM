@@ -571,7 +571,8 @@ if(!m.kidneyFailure&&!m.diabetes&&m.ckd&&has(m.egfr)&&m.egfr>=20&&!checked('drug
  if((has(m.uacr)&&m.uacr>=200)||yn('hf'))tx.push(note('warn','CKD／心衰竭：獨立評估 SGLT2 inhibitor','KDIGO 2024：eGFR ≥20 且 UACR ≥200 mg/g，或 CKD 合併心衰竭，無論有無糖尿病均可獨立評估（1A）；確認容量狀態、禁忌及個別藥品適應症。'));
  else if(m.egfr<45&&has(m.uacr)&&m.uacr<200)tx.push(note('','CKD：可獨立考慮 SGLT2 inhibitor','KDIGO 2024：eGFR 20–45 且 UACR <200 mg/g，可考慮 SGLT2i（2B）；此路徑不以 T2D 確診為前提。'));
 }
-if(m.ckd&&m.ac!=='A1'&&!checked('drugRas'))tx.push(note('warn','有白蛋白尿的 CKD：ACEi／ARB 評估','特別是合併高血壓或糖尿病時，依指引考慮 RAS 抑制劑；不得併用 ACEi 與 ARB，應監測 Creatinine、K⁺ 與血壓。'));
+if(m.ckd&&m.ac===null)tx.push(note('','白蛋白尿分級待確認','UACR 尚未輸入，需補取得結果後再判斷白蛋白尿相關用藥；高血壓或 HFrEF 等其他適應症仍應獨立評估。'));
+if(m.ckd&&(m.ac==='A2'||m.ac==='A3')&&!checked('drugRas'))tx.push(note('warn','有白蛋白尿的 CKD：ACEi／ARB 評估','特別是合併高血壓或糖尿病時，依指引考慮 RAS 抑制劑；不得併用 ACEi 與 ARB，應監測 Creatinine、K⁺ 與血壓。'));
 if(m.highBP)tx.push(note('','高血壓管理','確認居家／重複血壓，規劃降壓治療；多數 CKM 患者常採 <130/80 mmHg 目標，應依耐受性及特定 CKD 指引調整。'));
 if((m.cvd||m.metabolic||m.ckd)&&raw('statinTx')!=='yes')tx.push(note('','脂質降低與 ASCVD 預防','依臨床 ASCVD、糖尿病、CKD、LDL-C 及正式風險模型決定 statin 強度與必要之追加治療；切勿僅靠 CKLM Stage 給藥。'));
 if(yn('hf'))tx.push(note('urgent','心衰竭 GDMT','依 LVEF、血壓、容量、eGFR、K⁺ 與禁忌症選擇 HFrEF 四大基礎藥物或 HFpEF／HFmrEF 適當治療；安排心臟科共照。'));
